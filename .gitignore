@@ -1,0 +1,7 @@
+node_modules/
+*.osm.pbf
+*.pbf
+__pycache__/
+*.pyc
+.env*
+.DS_Store
