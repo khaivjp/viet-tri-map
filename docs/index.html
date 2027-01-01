@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Việt Trì Map • Tìm đường trong 50 km</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="./logo.svg">
+<link rel="stylesheet" href="./assets/leaflet.css">
+<link rel="stylesheet" href="./assets/font.css">
+<link rel="stylesheet" href="./style.css">
+<script src="./assets/leaflet.js"></script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<main id="map" aria-label="Bản đồ tương tác Việt Trì"></main>
+<nav id="categories" aria-label="Địa điểm gần tâm bản đồ"></nav>
+<div id="controls">
+  <button id="range" aria-label="Xem bán kính 50 km" title="Bán kính 50 km" data-icon="radius">50 km</button>
+  <button id="layers" title="Lớp bản đồ" aria-label="Lớp bản đồ" data-icon="layers"></button>
+  <button id="fit" title="Xem toàn tuyến" aria-label="Xem toàn tuyến" data-icon="route"></button>
+  <button id="gps" title="Dùng vị trí hiện tại làm điểm đi" aria-label="Dùng vị trí hiện tại làm điểm đi" data-icon="locate-fixed"></button>
+  <div class="zoom"><button id="plus" title="Phóng to" aria-label="Phóng to" data-icon="plus"></button><button id="minus" title="Thu nhỏ" aria-label="Thu nhỏ" data-icon="minus"></button></div>
+</div>
+<div id="layersBox" class="popover" hidden></div>
+<section id="panel" aria-label="Tìm đường">
+  <button id="handle" aria-label="Thu gọn hoặc mở rộng bảng tìm đường"><span></span></button>
+  <header><img src="./logo.svg" width="39" height="39" alt=""><h1>Việt Trì <em>Map</em></h1><button id="share" class="plain" data-icon="share-2" title="Chia sẻ" aria-label="Chia sẻ"></button><button id="settings" class="plain" title="Nguồn dữ liệu và cài đặt" aria-label="Nguồn dữ liệu và cài đặt" data-icon="settings-2"></button></header>
+  <div id="editor">
+    <div id="modes" role="group" aria-label="Phương tiện"></div>
+    <div id="fields">
+      <div id="fieldsInner">
+        <div class="inputRow"><i class="sourceDot"></i><input id="from" aria-label="Điểm đi" spellcheck="false" placeholder="Chọn điểm đi" autocomplete="off"><button id="useGPS" class="plain" data-icon="locate-fixed" title="Vị trí của tôi" aria-label="Vị trí của tôi"></button></div>
+        <div class="inputRow"><i class="destDot"></i><input id="to" aria-label="Điểm đến" spellcheck="false" placeholder="Chọn điểm đến" autocomplete="off"><button id="clearTo" class="plain" data-icon="x" aria-label="Xóa điểm đến" title="Xóa điểm đến"></button></div>
+      </div>
+      <button id="reverse" data-icon="arrow-up-down" title="Đảo điểm đi và đến" aria-label="Đảo điểm đi và đến"></button>
+    </div>
+    <div id="results" hidden></div>
+    <div id="actions"><button id="criterion" data-icon="route" aria-haspopup="true">Ngắn nhất</button><button class="primary" id="go" data-icon="navigation">Tìm đường</button></div>
+    <div id="options" class="popover" hidden></div>
+  </div>
+  <div id="details" aria-live="polite"></div>
+</section>
+<div id="credit"><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a></div>
+<div id="toast" hidden role="status"></div>
+<dialog id="dialog"><div class="title"><h2 id="heading"></h2><button id="close" class="plain" aria-label="Đóng" data-icon="x"></button></div><div id="body"></div></dialog>
+<noscript>Bật JavaScript để mở bản đồ và tìm đường.</noscript>
+</body>
+</html>
