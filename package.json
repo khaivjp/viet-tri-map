@@ -1,12 +1,14 @@
 {
   "name": "mach-lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Bàn mạch ảo và lộ trình học điện tử, lập trình nhúng bằng tiếng Việt.",
+  "description": "Mạch Lab · 104 tuần học nhúng và Robotics với 70% thực hành",
   "scripts": {
-    "test": "node tests/paths.mjs && node tests/bench.mjs && node tests/devices.mjs",
+    "test": "node tests/roadmap.mjs && node tests/paths.mjs && node tests/bench.mjs && node tests/devices.mjs",
     "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory docs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
