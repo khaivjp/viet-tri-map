@@ -46,7 +46,12 @@ function load(){
   if(Array.isArray(score))won=score.filter(k=>Number.isInteger(k)&&tasks[k]?.test)
  }catch{}
 }
+function showBenchProgress(){
+ const badge=document.getElementById('progress')
+ if(active&&badge)badge.textContent=won.length+' / '+count+' bài thực hành'
+}
 function save(){
+ showBenchProgress()
  try{localStorage.setItem(storeKey,JSON.stringify(state));localStorage.setItem(savedKey,JSON.stringify(won));storageOK=true}catch{storageOK=false}
 }
 function panMode(on){
@@ -64,6 +69,7 @@ function mount(){
  document.body.classList.add('workmode')
  document.querySelectorAll('header nav button').forEach(el=>el.classList.remove('active'))
  load()
+ showBenchProgress()
  app.innerHTML=`<div id="wb-root">
  <div class="wb-title"><div><h1>Bàn thực hành</h1><span id="wb-save"></span></div><div>${b('help','Hướng dẫn','guide','wb-btn')} ${b('tasks','Chọn bài','tasks','wb-btn wb-main')}</div></div>
  <div id="wb-new">${b("new","Bài 8–13 · Tụ điện, transistor và STM32","book","wb-course")}${b("task:7","Bàn trống","board")}</div>

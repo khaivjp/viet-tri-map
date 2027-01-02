@@ -69,7 +69,7 @@ export function drive(left,right,t=2){
 export function attempt(row,l,r,prediction){
   const {code}=drive(l,r)
   const actual=challenges.find(item=>item.code===code)
-  if(code!==prediction) return 'Xe thực tế sẽ '+actual.name.toLowerCase()+'. '+actual.hint+' Đổi tốc độ hoặc dự đoán rồi thử lại.'
+  if(code!==prediction) return 'Xe mô phỏng '+actual.name.toLowerCase()+'. '+actual.hint+' Đổi tốc độ hoặc dự đoán rồi thử lại.'
   const repeat=row.runs.includes(code)
   if(!repeat)row.runs.push(code)
   const next=challenges.find(c=>!row.runs.includes(c.code))

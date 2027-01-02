@@ -68,7 +68,7 @@ export function bindDrive(root,row,changed){
     const d=drive(l,r)
     const name=challenges.find(c=>c.code===d.code).name
     get('roDrawing').innerHTML=drawing(l,r)
-    get('roRead').textContent=l+' / '+r+' cm/s · '+name+(d.a?' '+Math.abs(d.a*180/Math.PI).toFixed(1)+'°':'')+' · '+d.distance+' cm'
+    get('roRead').textContent=l+' / '+r+' cm/s · '+name+(d.a?' '+Math.abs(d.a*180/Math.PI).toFixed(1).replace('.',',')+'°':'')+' · '+d.distance+' cm'
     get('roHint').textContent=attempt(row,l,r,get('guessDir').value)
     chips();changed()
   }
