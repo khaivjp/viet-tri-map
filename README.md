@@ -1,46 +1,43 @@
-# Việt Trì Map
+# Mạch Lab
 
-Bản đồ và tìm đường trên điện thoại trong bán kính **50 km** từ tọa độ **21.32274, 105.40198** ở trung tâm Việt Trì. Mốc này dùng để tính khoảng cách, không phải đường địa giới.
+Học điện tử và lập trình nhúng bằng tiếng Việt. Bắt đầu với một mạch LED, tập đọc sơ đồ chân rồi ghép STM32 với transistor để điều khiển đèn.
 
-## Cách dùng
+**[Mở Mạch Lab](https://khaivjp.github.io/viet-tri-map/)** · [Bàn thực hành](https://khaivjp.github.io/viet-tri-map/#ban-mach) · [Bài 8–13](https://khaivjp.github.io/viet-tri-map/#bai-moi)
 
-1. Mở trang trên trình duyệt mới có HTTPS. Lần đầu có tuyến gợi ý từ Trường Đại học Hùng Vương tới Công viên Văn Lang. Chạm **Chỉnh tuyến** để mở bảng trên điện thoại.
-2. Chọn ô A, dùng **Vị trí của tôi** hoặc nhập địa chỉ. Chọn ô B bằng tên, tọa độ thập phân hoặc chạm bản đồ. Có thể kéo hai ghim.
-3. Chọn phương tiện và **Ngắn nhất** hoặc **Nhanh nhất**, rồi bấm **Tìm đường**. Xem chi tiết từng chặng. Ghim có thể ở ngoài đường xe chạy. Nét đứt chỉ khoảng cách đến đường, không phải chỉ dẫn băng qua nhà hay sông.
-4. Nút chia sẻ gửi một ghim tĩnh hoặc hai đầu tuyến. Người mở liên kết ghim có thể chọn GPS của họ làm điểm xuất phát. Liên kết của web đặt tọa độ sau dấu #. Chỉ gửi cho người có quyền xem vị trí.
-5. Bấm **50 km** để xem vùng hỗ trợ. Chọn **Lớp bản đồ** để xem OSM chi tiết hoặc mở ảnh vệ tinh Google và Sentinel-2 tại tâm đang xem.
+## Bắt đầu
 
-## Google Maps và Apple Maps
+1. Mở **Bàn mạch** và chọn **Bài 1**. Chọn **Nhóm lỗ** để xem những lỗ đã nối với nhau bên trong bảng.
+2. Kéo linh kiện từ khay hoặc chọn linh kiện rồi chạm lần lượt các lỗ. Với NPN và STM32, chỉ cần đặt chân đầu tiên. Trên điện thoại, có thể dùng **Chọn lỗ** để nhập tọa độ.
+3. Bấm **Kiểm tra** để tìm lỗi, sau đó **Bật nguồn**. Chọn **Dòng điện** hoặc **Đo áp** để xem mạch hoạt động.
+4. Ở bài 8–13, bấm **Từng bước** để xem cách đấu dây và lý do của từng kết nối. Dùng **Cắm giúp bước này** nếu đang vướng một bước. Khi đã quen, thử **Tự lắp**.
 
-- Mặc định tìm trong chỉ mục OSM có sẵn. Nhập từ khóa vào ô A/B để mở trang tìm kiếm Google Maps hoặc Apple Maps. Cũng có thể mở chỉ đường của từng ứng dụng. Các ứng dụng ngoài tự tính đường riêng. Apple dùng chế độ lái xe ô tô khi chọn xe máy.
-- Nhận liên kết đầy đủ chứa tọa độ ghim như Google Maps với query hoặc !3d và !4d, Apple Maps với ll, coordinate hoặc destination. Liên kết rút gọn và URL chỉ có tâm camera cần mở trước rồi sao chép tọa độ.
-- Để xem kết quả nhà cung cấp trong web, vào **Nguồn dữ liệu và cài đặt** và nhập khóa trình duyệt [Maps JavaScript API và Places API (New)](https://developers.google.com/maps/documentation/javascript/place-search) hoặc [Maps token cho MapKit JS](https://developer.apple.com/documentation/mapkitjs/creating-a-maps-token). Chỉ dùng khóa công khai được hạn chế theo tên miền và API. Không nhập khóa máy chủ, tệp .p8 hay mật khẩu. Khóa chỉ tồn tại trong bộ nhớ thẻ, tải lại để xóa. Tài khoản nhà cung cấp có thể tính phí. Chọn tên nhà cung cấp khi tìm để gọi API, xem kết quả trên bản đồ tương ứng và chọn tọa độ. Kho này không chứa khóa.
-- Định vị cần quyền người dùng. Không tự theo dõi hoặc lưu lịch sử GPS. Tính tuyến và tra cứu mặc định chạy trên thiết bị. Lớp trực tuyến gửi vùng xem tới máy chủ bản đồ. Khi dùng nhà cung cấp khác, trình duyệt gửi nội dung tìm kiếm hoặc các điểm đã chọn tới dịch vụ đó.
+## Nội dung
 
-## Mô hình tính đường
+| Bài | Thực hành |
+| --- | --- |
+| 1–7 | Đấu dây, sửa mạch LED, dùng điện trở và công tắc, đo điện áp |
+| 8–9 | Xem đồ thị nạp, xả của tụ điện qua điện trở |
+| 10 | So sánh dòng ở chân B và chân C khi NPN bật, tắt đèn |
+| 11–12 | Cho PA1 nhấp nháy, đọc tín hiệu từ PA0 và xem mã C minh họa |
+| 13 | Dùng STM32 điều khiển đèn qua transistor NPN |
 
-Dijkstra dùng trạng thái cạnh có hướng, tối thiểu hóa mét hoặc giây theo tốc độ giả định từng loại đường. Hai đầu chiếu lên đoạn đường hợp lệ gần nhất trong thành phần liên thông chính, sai số ghim tối đa 600 m. Điểm nằm đúng nút giao có thể đi theo mọi hướng được phép. Hỗ trợ đường một chiều, một số rào chắn, quyền theo phương tiện và cấm rẽ qua một nút trong OSM. Đồ thị trung tâm được ưu tiên khi cận dưới chi phí đi ra ngoài vùng lõi vượt chi phí tuyến đã tìm. Các chuyến xa dùng vùng đệm khoảng 57,5 km để cho phép đi vòng.
+Mục **Lộ trình** có 42 bài theo 7 giai đoạn. **Linh kiện** có 9 hình minh họa và bài luyện nhận diện. Tiến độ, ghi chú và mạch gần nhất được lưu theo trình duyệt và địa chỉ web. Nếu đổi thiết bị hoặc chuyển từ bản riêng tư sang GitHub Pages, tiến độ sẽ không tự chuyển theo.
 
-Kết quả ngắn nhất trên mạng đường đã trích xuất giữa hai điểm được ghép vào mạng. Có thể thiếu địa chỉ, đường mới, hạn chế theo giờ, quan hệ cấm rẽ phức tạp qua nhiều đoạn, chiều rộng hẻm, rào tạm và thay đổi thực địa. Không có giao thông trực tiếp. Chỉ dẫn rẽ ước lượng theo góc đường. Kiểm tra biển báo và cổng ra vào trước khi di chuyển.
+## Giới hạn mô phỏng
 
-## Chạy và cập nhật
+Các số đo là giá trị gần đúng cho bài tập. Tụ được đặt lại khi tắt nguồn. Muốn xem quá trình xả, giữ nguồn bật và mở công tắc ở bài 9. NPN mô phỏng đóng cắt phía GND. Bo STM32F103 được rút gọn còn 3V3, GND, PA0 và PA1. Mã C chỉ minh họa vòng lặp điều khiển. Trang web không biên dịch hoặc nạp firmware. Sơ đồ chân trên bàn chỉ áp dụng cho mô hình ảo.
 
-Dùng Node.js 20+, Python 3.12. Chạy `npm test` và `npm start`, mở http://127.0.0.1:4173. Thư mục `docs` là toàn bộ trang tĩnh có thể đưa lên HTTPS, không cần build. Trình duyệt cần hỗ trợ DecompressionStream và Web Worker module. Dữ liệu được đóng gói sẵn.
+## Chạy trên máy
 
-Để làm mới dữ liệu, tải [vietnam-latest.osm.pbf](https://download.geofabrik.de/asia/vietnam.html) vào thư mục dự án. Dùng nhiều GB bộ nhớ. Chỉ đọc tệp pickle do chính mình tạo. Chạy từ thư mục gốc theo thứ tự dưới đây.
+Trang tĩnh nằm toàn bộ trong `docs/`. GitHub Pages dùng nhánh `main` và thư mục `/docs`. Không cần cài gói hoặc biên dịch trước.
 
-```sh
-python3 -m pip install osmium==4.4.0
-python3 scripts/extract.py vietnam-latest.osm.pbf region.pkl
-python3 scripts/build.py region.pkl
-python3 scripts/pack.py
-python3 scripts/cartography.py region.pkl
-python3 scripts/overview.py region.pkl
-npm test
-```
+- Chạy `npm test` với Node.js 20 trở lên để kiểm tra đường dẫn, cách nối mạch, chẩn đoán lỗi và 13 bài thực hành.
+- Chạy `npm start` với Python 3 hoặc dùng `python -m http.server 4173 --bind 127.0.0.1 --directory docs` trên Windows. Mở [trang cục bộ](http://127.0.0.1:4173/).
 
-Sau đó cập nhật mốc ngày trong phần cài đặt theo `docs/data/meta.json`. Không lưu tệp đầu vào và tệp tạm trong Git.
+## Mã nguồn
 
-## Nguồn và giấy phép
-
-Dữ liệu bản đồ, đường và địa điểm trong `docs/data` © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), cung cấp theo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Bản trích xuất Việt Nam của Geofabrik ngày 31/12/2026, 21:24 UTC. Các tệp dữ liệu và mã tạo dữ liệu nằm trong kho này. Khi dùng lớp trực tuyến, tuân theo [chính sách ô bản đồ OSM](https://operations.osmfoundation.org/policies/tiles/), thay máy chủ nếu lưu lượng lớn. Leaflet, Manrope và Lucide có giấy phép trong `docs/assets/LICENSES.txt`.
+- `docs/index.html` chứa lộ trình, bài học và thư viện linh kiện.
+- `docs/bench.js`, `docs/bench.css` và `docs/draw.js` xử lý giao diện, hình linh kiện và thao tác với bảng cắm.
+- `docs/circuit.js` và `docs/devices.js` tính điện áp, dòng điện và trạng thái linh kiện.
+- `docs/missions.js` và `docs/lessons.js` quy định bài tập, hướng dẫn và điều kiện hoàn thành.
+- `tests/` chứa các bài kiểm tra tự động.

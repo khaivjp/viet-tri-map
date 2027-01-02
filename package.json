@@ -1,1 +1,12 @@
-{"name":"viet-tri-map","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.js","start":"python3 -m http.server 4173 --directory docs --bind 127.0.0.1"}}
+{
+  "name": "mach-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bàn mạch ảo và lộ trình học điện tử, lập trình nhúng bằng tiếng Việt.",
+  "scripts": {
+    "test": "node tests/paths.mjs && node tests/bench.mjs && node tests/devices.mjs",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1 --directory docs"
+  },
+  "engines": { "node": ">=20" }
+}

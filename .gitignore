@@ -1,8 +1,6 @@
 node_modules/
-*.osm.pbf
-*.pbf
-__pycache__/
-*.pyc
-.env*
+.env
+.env.*
+*.log
 .DS_Store
-*.pkl
+.vscode/
