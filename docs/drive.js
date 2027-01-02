@@ -1,4 +1,4 @@
-import {attempt,challenges,drive} from './track.js'
+import {attempt,challenges,drive} from './track.js?v=2.0.1'
 
 // Origin: midway between two tires, wheel separation 16 cm, 3.1 pixels/cm.
 function car(x,y,angle){

@@ -1,6 +1,6 @@
 import {projects,weeks,hours,sessions} from './plan.js'
-import {loadProgress,entry,key,logged,needs,complete} from './track.js'
-import {drawing,simulator,bindDrive} from './drive.js'
+import {loadProgress,entry,key,logged,needs,complete} from './track.js?v=2.0.1'
+import {drawing,simulator,bindDrive} from './drive.js?v=2.0.1'
 
 const el=id=>document.getElementById(id)
 const pad=v=>String(v).padStart(2,'0')
